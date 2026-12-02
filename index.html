@@ -132,7 +132,8 @@ footer{text-align:center;color:#9d9378;font-size:12px;margin-top:30px;line-heigh
 .rd{position:fixed;top:0;right:0;bottom:0;left:0;z-index:30;overflow-x:hidden;overscroll-behavior:contain;background:radial-gradient(800px 400px at 50% -5%,#1d5a43,transparent 70%),#0b1f17;overflow-y:auto;display:none;-webkit-overflow-scrolling:touch}
 .rd.open{display:block}
 .rdin{width:100%;max-width:680px;margin:0 auto;padding:12px 22px 150px}
-.rdtop{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;padding:10px 0;background:linear-gradient(#0b1f17 70%,transparent)}
+.rdtop{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;margin:0 -22px;padding:10px 22px 16px;background:linear-gradient(180deg,rgba(11,31,23,.97) 0,rgba(11,31,23,.9) 65%,rgba(11,31,23,0))}
+.btn svg{width:16px;height:16px;flex:none}
 .rdtop .dt{color:#cdbf9c;font-size:13px;font-weight:700}
 .rdhero{display:flex;gap:16px;align-items:center;margin:10px 0 6px}
 .rdnum{font:400 76px/1 Gloock,serif;color:#f3d583;text-shadow:0 3px 0 rgba(0,0,0,.4),0 -1px 0 rgba(255,248,215,.5)}
@@ -198,7 +199,7 @@ footer{text-align:center;color:#9d9378;font-size:12px;margin-top:30px;line-heigh
     <div class="rdtop"><button class="btn glass" id="rdx">← Calendario</button><span class="dt" id="rdd"></span></div>
     <div class="rdhero"><div class="rdnum" id="rdnum"></div><div><div class="rdh" id="rdh"></div><div class="rdt" id="rdt"></div></div></div>
     <div class="rdst" id="rdst"></div>
-    <div class="rdact"><button class="btn gold" id="rdl">🎧 Escuchar capítulo</button><button class="btn" id="rdm"></button></div>
+    <div class="rdact"><button class="btn gold" id="rdl"></button><button class="btn" id="rdm"></button></div>
     <div id="rdv"></div>
     <div class="rdbot"><button class="btn glass" id="rdp">← Anterior</button><button class="btn glass" id="rdn">Siguiente →</button></div>
     <div class="src">Reina-Valera 1909 · dominio público</div>
@@ -208,7 +209,7 @@ footer{text-align:center;color:#9d9378;font-size:12px;margin-top:30px;line-heigh
     <div class="pt"><span id="pn"></span><button id="px" aria-label="Cerrar reproductor">✕</button></div>
     <input type="range" id="ps" min="0" max="1000" value="0" aria-label="Posición">
     <div class="pr"><span id="pc">0:00</span>
-      <span class="ctl"><button id="pb" aria-label="Atrás 15 segundos">−15</button><button id="pp" class="play" aria-label="Reproducir">▶</button><button id="pf" aria-label="Adelante 15 segundos">+15</button></span>
+      <span class="ctl"><button id="pb" aria-label="Atrás 15 segundos">−15</button><button id="pp" class="play" aria-label="Reproducir">▶︎</button><button id="pf" aria-label="Adelante 15 segundos">+15</button></span>
       <span><button id="psp" aria-label="Velocidad">1×</button> <span id="pd">0:00</span></span></div>
   </div></div>
 <div class="toast" id="toast"></div>
@@ -428,7 +429,12 @@ function go(d){stopAudio();cur+=d;$("rd").scrollTop=0;buildVerses();paintStatus(
 
 /* ---------- audio ---------- */
 const au=$("au");let audCh=0,rates=[1,1.15,1.3,0.9],ri=0;
-function stopAudio(){au.pause();au.removeAttribute("src");au.load();audCh=0;curV=-1;$("pl").classList.remove("on");$("rdl").textContent="🎧 Escuchar capítulo";verseEls.forEach(p=>{p.classList.remove("cur");p.classList.remove("seek")})}
+const I_HP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5" fill="currentColor"/><rect x="17" y="14" width="4" height="6" rx="1.5" fill="currentColor"/></svg>';
+const I_PL='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>';
+const I_PA='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
+function rdl(i,t){$("rdl").innerHTML=i+"<span>"+t+"</span>"}
+const PLAY="\u25B6\uFE0E";
+function stopAudio(){au.pause();au.removeAttribute("src");au.load();audCh=0;curV=-1;$("pl").classList.remove("on");rdl(I_HP,"Escuchar capítulo");verseEls.forEach(p=>{p.classList.remove("cur");p.classList.remove("seek")})}
 function startAudio(){
   if(audCh===cur){au.paused?au.play().catch(()=>{}):au.pause();return}
   audCh=cur;au.src="audio/lucas-"+cur+".mp3";au.playbackRate=rates[ri];au.defaultPlaybackRate=rates[ri];
@@ -446,9 +452,9 @@ function hl(t){
   const r=el.getBoundingClientRect();if(r.top<110||r.bottom>innerHeight-190)el.scrollIntoView({block:"center",behavior:"smooth"});
 }
 au.addEventListener("timeupdate",()=>{if(!audCh)return;const d=au.duration||AUD.d[audCh-1];$("ps").value=au.currentTime/d*1000;$("pc").textContent=fmt(au.currentTime);if(au.duration)$("pd").textContent=fmt(au.duration);hl(au.currentTime)});
-au.addEventListener("play",()=>{$("pp").textContent="❚❚";$("rdl").textContent="⏸ Pausar"});
-au.addEventListener("pause",()=>{$("pp").textContent="▶";if(audCh)$("rdl").textContent="▶ Continuar"});
-au.addEventListener("ended",()=>{$("pp").textContent="▶";$("rdl").textContent="🎧 Escuchar de nuevo";audCh=audCh;toast("Amén 🙏 Terminó el capítulo");if(me&&!isDone(me,cur)){$("rdm").classList.add("pulse");$("rdm").scrollIntoView({block:"center",behavior:"smooth"})}});
+au.addEventListener("play",()=>{$("pp").textContent="\u275A\u275A";rdl(I_PA,"Pausar")});
+au.addEventListener("pause",()=>{$("pp").textContent=PLAY;if(audCh)rdl(I_PL,"Continuar")});
+au.addEventListener("ended",()=>{$("pp").textContent=PLAY;rdl(I_HP,"Escuchar de nuevo");audCh=audCh;toast("Amén 🙏 Terminó el capítulo");if(me&&!isDone(me,cur)){$("rdm").classList.add("pulse");$("rdm").scrollIntoView({block:"center",behavior:"smooth"})}});
 au.addEventListener("error",()=>{if(audCh){toast("El audio de este capítulo no está disponible");stopAudio()}});
 $("ps").oninput=()=>{if(!audCh)return;const d=au.duration||AUD.d[audCh-1];au.currentTime=$("ps").value/1000*d};
 $("pp").onclick=()=>au.paused?au.play().catch(()=>{}):au.pause();
@@ -487,6 +493,7 @@ function confetti(n){
 }
 
 /* ---------- arranque ---------- */
+rdl(I_HP,"Escuchar capítulo");
 buildCal();render();load();
 setInterval(load,15000);
 </script>
