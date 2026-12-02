@@ -167,8 +167,13 @@ h1{font-family:Gloock,serif;font-weight:400;font-size:clamp(34px,8vw,56px);line-
  animation:spin 9s linear infinite}
 .portal.open .rays,.portal.instant .rays{opacity:1}
 @keyframes spin{to{transform:rotate(360deg)}}
-.ring{position:fixed;z-index:56;width:192px;height:192px;border-radius:50%;pointer-events:none;
- background:radial-gradient(circle closest-side,rgba(255,226,140,0) 52%,rgba(255,224,140,.45) 86%,rgba(255,242,196,1) 95%,rgba(255,200,90,0) 100%)}
+.mframe{position:fixed;z-index:56;pointer-events:none;border:2px solid rgba(255,236,170,.95);box-sizing:border-box;
+ box-shadow:0 0 26px 4px rgba(255,205,100,.75),inset 0 0 22px rgba(255,225,140,.6)}
+.mflash{position:fixed;inset:0;z-index:57;pointer-events:none;opacity:0}
+.spk{position:fixed;z-index:58;pointer-events:none;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;
+ background:radial-gradient(circle,#fffbe0 0,#ffd66b 55%,rgba(255,200,90,0) 72%);box-shadow:0 0 10px 2px rgba(255,214,107,.85)}
+.spk.st{border-radius:0;width:12px;height:12px;margin:-6px 0 0 -6px;background:#ffe9a3;box-shadow:0 0 12px 2px rgba(255,214,107,.9);
+ clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
 .rd.enter .rdhero,.rd.enter .rdst,.rd.enter .rdact,.rd.enter #rdv>.vs:nth-child(-n+4){animation:up .8s cubic-bezier(.16,1,.3,1) both}
 .rd.enter .rdhero{animation-delay:.38s}.rd.enter .rdst{animation-delay:.48s}.rd.enter .rdact{animation-delay:.56s}
 .rd.enter #rdv>.vs:nth-child(1){animation-delay:.64s}.rd.enter #rdv>.vs:nth-child(2){animation-delay:.7s}.rd.enter #rdv>.vs:nth-child(3){animation-delay:.76s}.rd.enter #rdv>.vs:nth-child(4){animation-delay:.82s}
@@ -386,26 +391,52 @@ function pressDoor(c,el){
   const rd=$("rd");
   if(!rd.animate){updateDoors();showReader(c);busy=false;return}
   const R=el.getBoundingClientRect(),cx=R.left+R.width/2,cy=R.top+R.height/2;
-  const maxR=Math.hypot(Math.max(cx,innerWidth-cx),Math.max(cy,innerHeight-cy))+6;
+  const rad=parseFloat(getComputedStyle(el.querySelector(".leaf")).borderRadius)||14;
+  const W=innerWidth,Hh=innerHeight;
+  const insetOf=(r,q)=>"inset("+r.top+"px "+(W-r.right)+"px "+(Hh-r.bottom)+"px "+r.left+"px round "+q+"px)";
   const P=document.createElement("div");
   P.className="door portal c"+(c%6)+(was?" instant open":"");
   P.style.cssText="left:"+R.left+"px;top:"+R.top+"px;width:"+R.width+"px;height:"+R.height+"px";
   P.innerHTML='<div class="rays"></div><div class="stage"><div class="inside">'+icon(c)+'<div class="lbl"></div></div><div class="leaf"><span class="n">'+c+'</span></div></div>';
   if(R.width*R.height>R.width*R.width*1.5)P.querySelector(".lbl").textContent="Lucas "+c+" · "+THEMES[c-1];
   document.body.appendChild(P);void P.offsetWidth;
-  if(!was){P.classList.add("open");setTimeout(()=>{try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}},120)}
-  const ring=document.createElement("div");ring.className="ring";ring.style.left=(cx-96)+"px";ring.style.top=(cy-96)+"px";
-  const cleanup=()=>{P.remove();ring.remove();rd.classList.remove("enter");rd.getAnimations().forEach(a=>a.cancel());rd.style.clipPath="";updateDoors();busy=false};
-  setTimeout(cleanup,4000);
+  const extra=[];
+  // anticipación: la puerta se hunde y luego se infla un poco
+  if(!was)P.animate([{transform:"scale(1)"},{transform:"scale(.94)",offset:.28},{transform:"scale(1.07)",offset:.7},{transform:"scale(1.04)"}],{duration:620,easing:"cubic-bezier(.3,.7,.3,1)",fill:"forwards"});
+  if(!was){P.classList.add("open");setTimeout(()=>{try{navigator.vibrate&&navigator.vibrate([18,40,30])}catch(e){}},120)}
+  // chispas: puntos y estrellitas que salen de la puerta
+  if(!was)setTimeout(()=>{
+    const N=22;
+    for(let i=0;i<N;i++){
+      const d=document.createElement("div");d.className="spk"+(i%4===0?" st":"");
+      d.style.left=cx+"px";d.style.top=cy+"px";document.body.appendChild(d);extra.push(d);
+      const ang=Math.PI*2*i/N+Math.random()*.5,dist=Math.max(R.width,R.height)*(.7+Math.random()*1.1)+50;
+      const dx=Math.cos(ang)*dist,dy=Math.sin(ang)*dist-30;
+      const an=d.animate([{transform:"translate(0,0) scale(.2) rotate(0deg)",opacity:0,offset:0},{transform:"translate("+dx*.45+"px,"+dy*.45+"px) scale(1.15) rotate(90deg)",opacity:1,offset:.25},{transform:"translate("+dx+"px,"+(dy+40)+"px) scale(.15) rotate(220deg)",opacity:0,offset:1}],{duration:850+Math.random()*500,easing:"cubic-bezier(.2,.7,.3,1)",fill:"forwards"});
+      an.onfinish=()=>d.remove();
+    }
+  },200);
+  const frame=document.createElement("div");frame.className="mframe";
+  const flash=document.createElement("div");flash.className="mflash";
+  flash.style.background="radial-gradient(circle at "+cx+"px "+cy+"px,rgba(255,244,205,.95) 0,rgba(255,214,107,.55) 30%,rgba(255,190,80,0) 70%)";
+  const cleanup=()=>{P.remove();frame.remove();flash.remove();extra.forEach(n=>n.remove());rd.classList.remove("enter");rd.getAnimations().forEach(a=>a.cancel());rd.style.clipPath="";updateDoors();busy=false};
+  setTimeout(cleanup,4500);
   setTimeout(()=>{
-    const A="circle(0px at "+cx+"px "+cy+"px)",B="circle("+maxR+"px at "+cx+"px "+cy+"px)",dur=980,ease="cubic-bezier(.62,0,.12,1)";
+    const A=insetOf(R,rad),B="inset(0px 0px 0px 0px round 0px)",dur=1050,ease="cubic-bezier(.72,0,.16,1)";
     rd.style.clipPath=A;showReader(c);rd.classList.add("enter");
-    document.body.appendChild(ring);
+    document.body.appendChild(frame);document.body.appendChild(flash);
     const an=rd.animate([{clipPath:A},{clipPath:B}],{duration:dur,easing:ease,fill:"forwards"});
-    ring.animate([{transform:"scale(0)",opacity:1,offset:0},{transform:"scale("+(maxR/92)+")",opacity:.9,offset:.7},{transform:"scale("+(maxR/92)+")",opacity:0,offset:1}],{duration:dur,easing:ease,fill:"forwards"});
-    P.animate([{opacity:1},{opacity:0}],{duration:dur*.5,easing:"ease-in",fill:"forwards"});
+    // el marco dorado crece junto con el lector y se desvanece
+    frame.animate([
+      {top:R.top+"px",left:R.left+"px",width:R.width+"px",height:R.height+"px",borderRadius:rad+"px",opacity:1,offset:0},
+      {opacity:1,offset:.7},
+      {top:"0px",left:"0px",width:W+"px",height:Hh+"px",borderRadius:"0px",opacity:0,offset:1}],{duration:dur,easing:ease,fill:"forwards"});
+    // destello cálido: la luz de la puerta inunda la pantalla un instante
+    flash.animate([{opacity:0},{opacity:.9,offset:.2},{opacity:.35,offset:.55},{opacity:0}],{duration:dur+150,easing:"ease-out",fill:"forwards"});
+    // la puerta se acerca a la cámara y se disuelve en luz
+    P.animate([{transform:"scale(1.04)",opacity:1,filter:"brightness(1)"},{transform:"scale(1.5)",opacity:0,filter:"brightness(2.2)"}],{duration:dur*.6,easing:"cubic-bezier(.5,0,.9,.4)",fill:"forwards"});
     an.onfinish=cleanup;
-  },was?90:620);
+  },was?90:700);
 }
 let busy=false;
 function updateDoors(){
@@ -503,11 +534,16 @@ function closeRd(){
   stopAudio();const rd=$("rd");if(!rd.classList.contains("open")||rd.dataset.closing)return;
   const el=document.querySelector('.door[data-ch="'+cur+'"]');
   if(!el||!rd.animate){rd.classList.remove("open");unlockBody();return}
-  const R=el.getBoundingClientRect(),cx=R.left+R.width/2,cy=R.top+R.height/2;
-  const maxR=Math.hypot(Math.max(cx,innerWidth-cx),Math.max(cy,innerHeight-cy))+6;
+  const R=el.getBoundingClientRect();
+  const rad=parseFloat(getComputedStyle(el.querySelector(".leaf")).borderRadius)||14;
+  const W=innerWidth,Hh=innerHeight;
+  const r2={top:Math.max(-Hh,Math.min(R.top,Hh)),bottom:Math.max(0,Math.min(R.bottom,2*Hh)),left:R.left,right:R.right};
   rd.dataset.closing="1";
-  const an=rd.animate([{clipPath:"circle("+maxR+"px at "+cx+"px "+cy+"px)"},{clipPath:"circle(0px at "+cx+"px "+cy+"px)"}],{duration:560,easing:"cubic-bezier(.6,0,.25,1)",fill:"forwards"});
-  const fin=()=>{if(!rd.dataset.closing)return;rd.classList.remove("open");an.cancel();delete rd.dataset.closing;unlockBody()};an.onfinish=fin;setTimeout(fin,900);
+  const an=rd.animate([{clipPath:"inset(0px 0px 0px 0px round 0px)"},{clipPath:"inset("+r2.top+"px "+(W-r2.right)+"px "+(Hh-r2.bottom)+"px "+r2.left+"px round "+rad+"px)"}],{duration:640,easing:"cubic-bezier(.65,0,.2,1)",fill:"forwards"});
+  const fin=()=>{if(!rd.dataset.closing)return;rd.classList.remove("open");an.cancel();delete rd.dataset.closing;unlockBody();
+    const e2=document.querySelector('.door[data-ch="'+cur+'"]');
+    if(e2&&e2.animate)e2.animate([{transform:"scale(1)"},{transform:"scale(1.1)",offset:.4,filter:"brightness(1.5)"},{transform:"scale(1)"}],{duration:480,easing:"cubic-bezier(.3,.7,.3,1)"})};
+  an.onfinish=fin;setTimeout(fin,1000);
 }
 function go(d){stopAudio();cur+=d;$("rd").scrollTop=0;buildVerses();paintStatus()}
 
