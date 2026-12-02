@@ -192,7 +192,7 @@ footer{text-align:center;color:#9d9378;font-size:12px;margin-top:30px;line-heigh
   </header>
 
   <div class="legend">
-    <span class="lg"><b class="av r" style="background-image:url(img/ricardo.jpg)" title="Ricardo"></b><b class="av b" style="background-image:url(img/barbie.jpg)" title="Barbie"></b></span>
+    <span class="lg"><b class="av r" style="background-image:url(img/ricardo-v2.jpg)" title="Ricardo"></b><b class="av b" style="background-image:url(img/barbie-v2.jpg)" title="Barbie"></b></span>
     <span><svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="#7a5a12" stroke-width="2.6" stroke-linecap="round"/><rect x="4.5" y="10" width="15" height="11" rx="2.5" fill="#e8bd5a" stroke="#7a5a12" stroke-width="1.6"/></svg>Leído por los dos</span>
   </div>
 
@@ -372,7 +372,7 @@ function updateDoors(){
 /* ---------- fotos + progreso ---------- */
 const CIRC=289.03;
 function buildDuo(){
-  const one=(w)=>'<div class="pp '+w[0]+'" role="img" aria-label="'+NAMES[w]+'"><div class="rw"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="rtrack" cx="50" cy="50" r="46"/><circle class="rbar" cx="50" cy="50" r="46" stroke-dasharray="'+CIRC+'" stroke-dashoffset="'+CIRC+'"/></svg><div class="ph" style="background-image:url(img/'+w+'.jpg)"></div></div><div class="cnt"><span>0</span><small> / 24</small></div></div>';
+  const one=(w)=>'<div class="pp '+w[0]+'" role="img" aria-label="'+NAMES[w]+'"><div class="rw"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="rtrack" cx="50" cy="50" r="46"/><circle class="rbar" cx="50" cy="50" r="46" stroke-dasharray="'+CIRC+'" stroke-dashoffset="'+CIRC+'"/></svg><div class="ph" style="background-image:url(img/'+w+'-v2.jpg)"></div></div><div class="cnt"><span>0</span><small> / 24</small></div></div>';
   $("stats").innerHTML=one("ricardo")+'<div class="mid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[10]+'</svg></div>'+one("barbie");
 }
 function setDuo(rc,bc){
