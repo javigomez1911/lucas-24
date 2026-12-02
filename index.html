@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b1f17">
 <title>Lucas en Adviento · Ricardo & Barbie</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,7 +11,7 @@
 <style>
 :root{--bg:#0b1f17;--gold:#e8bd5a;--gold2:#f9e8a6;--cream:#f7efd9;--ink:#2a1d12;--red:#a8322b;--rc:#5aa6ff;--bc:#ff77ae;--gap:10px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth;overflow-x:hidden;max-width:100%}
+html{scroll-behavior:smooth}
 body{margin:0;max-width:100%;font-family:Nunito,system-ui,sans-serif;color:var(--cream);min-height:100vh;overflow-x:hidden;
  background:radial-gradient(900px 520px at 50% -6%,#1f6048 0,transparent 70%),radial-gradient(700px 500px at 105% 105%,#40192a 0,transparent 60%),var(--bg)}
 canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
@@ -28,8 +28,7 @@ button{font-family:inherit}
 
 header{text-align:center;padding:8px 0 4px}
 .star{font-size:26px;color:var(--gold);animation:tw 3s ease-in-out infinite alternate}
-h1{font-family:Gloock,serif;font-weight:400;font-size:clamp(34px,8vw,56px);line-height:1.05;margin:2px 0 6px;
- background:linear-gradient(180deg,var(--gold2),#d9a93c 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-family:Gloock,serif;font-weight:400;font-size:clamp(34px,8vw,56px);line-height:1.05;margin:2px 0 6px;color:#f3d583;text-shadow:0 2px 0 rgba(0,0,0,.4),0 -1px 0 rgba(255,248,215,.5)}
 .sub{color:#cdbf9c;font-size:15px}
 .cd{display:inline-block;margin-top:12px;background:#ffffff14;border:1px solid #ffffff22;border-radius:99px;padding:6px 16px;font-weight:700;font-size:14px}
 .hello{font-family:Gloock,serif;font-size:22px;margin-top:14px}
@@ -77,13 +76,13 @@ h1{font-family:Gloock,serif;font-weight:400;font-size:clamp(34px,8vw,56px);line-
  transform-origin:left center;transition:transform .9s cubic-bezier(.45,.05,.2,1);backface-visibility:hidden;-webkit-backface-visibility:hidden;
  display:grid;place-items:center;box-shadow:inset 0 0 0 1.4cqmin rgba(0,0,0,.14),0 6px 14px #0006}
 .leaf::before{content:"";position:absolute;inset:6cqmin;border:.9cqmin solid rgba(232,189,90,.65);border-radius:9px}
-.n{font:400 50cqmin/1 Gloock,serif;background:linear-gradient(180deg,var(--n1,#f9e8a6),var(--n2,#c9962f));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .6cqmin 0 rgba(0,0,0,.35))}
+.n{font:400 50cqmin/1 Gloock,serif;color:var(--nc,#f3d583);text-shadow:0 .7cqmin 0 rgba(0,0,0,.38),0 -.4cqmin 0 var(--nh,rgba(255,248,215,.55))}
 .door.open .leaf{transform:rotateY(-122deg)}
-.inside{background:radial-gradient(circle at 50% 38%,#fff6d4,#f1d78d 68%,#d4ab52);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqmin;text-align:center;padding:6cqmin;box-shadow:inset 0 0 0 1cqmin #b8892f55}
-.em{font-size:38cqmin;line-height:1}
+.inside{background:radial-gradient(circle at 50% 40%,#fff8dc,#f3da92 62%,#d8b25a);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqmin;text-align:center;padding:6cqmin;box-shadow:inset 0 0 0 1cqmin #b8892f55}
+.ic{width:44cqmin;height:44cqmin;color:#6e2218;flex:none}
 .lbl{font:800 7.5cqmin/1.15 Nunito;color:#5a4012;max-width:90%}
 .door.s .lbl{display:none}
-.c0{--dc:#a8322b}.c1{--dc:#1d5a45}.c2{--dc:#1f3a5f}.c3{--dc:#6e1f3a}.c4{--dc:#f1e4c3;--n1:#cf4a3e;--n2:#8e241d}.c5{--dc:#17606b}
+.c0{--dc:#a8322b}.c1{--dc:#1d5a45}.c2{--dc:#1f3a5f}.c3{--dc:#6e1f3a}.c4{--dc:#f1e4c3;--nc:#b8382e;--nh:rgba(255,255,255,.6)}.c5{--dc:#17606b}
 .c4 .leaf::before{border-color:rgba(168,50,43,.55)}
 .dots{position:absolute;left:0;right:0;bottom:6%;display:flex;justify-content:center;gap:9cqmin;z-index:3;pointer-events:none}
 .dots b{width:max(10cqmin,9px);height:max(10cqmin,9px);border-radius:50%;border:1.5px solid rgba(255,255,255,.6);background:rgba(0,0,0,.35);transition:background .4s,transform .4s}
@@ -100,38 +99,43 @@ h1{font-family:Gloock,serif;font-weight:400;font-size:clamp(34px,8vw,56px);line-
 .hoy{position:absolute;top:-7px;left:50%;transform:translateX(-50%);background:var(--gold);color:#4a3000;font:800 9px Nunito;letter-spacing:.06em;padding:2px 8px;border-radius:99px;z-index:5;display:none}
 .today-door .hoy{display:block}
 .today-door{animation:glow 2.2s ease-in-out infinite}
-@keyframes glow{50%{box-shadow:0 0 0 2px var(--gold),0 0 26px 6px rgba(232,189,90,.6)}}
+@keyframes glow{50%{box-shadow:0 0 0 2px var(--gold),0 8px 24px 2px rgba(232,189,90,.55)}}
 .shake{animation:shk .45s}
 @keyframes shk{20%{transform:translateX(-5px) rotate(-1.5deg)}50%{transform:translateX(5px) rotate(1.5deg)}80%{transform:translateX(-3px)}}
 
-/* portal: puerta que se abre y se expande hasta el capítulo */
-.door.portal{position:fixed;z-index:55;pointer-events:none;border-radius:14px;perspective:none;cursor:default;animation:none}
-.portal .stage{overflow:visible;perspective:1000px}
-.portal .inside{overflow:visible}
-.portal .leaf{box-shadow:0 0 0 1px #0003}
+/* puerta que se abre y revela el capítulo */
+.door.portal{position:fixed;z-index:55;pointer-events:none;cursor:default;animation:none}
+.portal .stage{overflow:visible;perspective:1100px}
+.portal .inside{overflow:visible;box-shadow:inset 0 0 14cqmin rgba(255,205,100,.85)}
+.portal .leaf{transition:transform .85s cubic-bezier(.5,0,.15,1),filter .85s;box-shadow:0 10px 24px rgba(0,0,0,.45)}
 .portal.instant .leaf{transition:none}
-.portal.open .leaf{transform:rotateY(-122deg)}
-.rays{position:absolute;inset:-70%;z-index:-1;opacity:0;transition:opacity .7s;pointer-events:none;
- background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,244,200,.75) 0 6deg,transparent 6deg 18deg);
- -webkit-mask-image:radial-gradient(circle,#000 0,rgba(0,0,0,.6) 30%,transparent 62%);mask-image:radial-gradient(circle,#000 0,rgba(0,0,0,.6) 30%,transparent 62%);
- animation:spin 7s linear infinite}
-.portal.open .rays{opacity:1}
+.portal.open .leaf{transform:rotateY(-124deg);filter:brightness(.55)}
+.portal .inside::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,rgba(40,18,0,.55),transparent 55%);transition:opacity .85s}
+.portal.open .inside::after{opacity:0}
+.portal .ic{transform:scale(.7);opacity:.6;transition:transform .9s cubic-bezier(.16,1,.3,1) .15s,opacity .6s .15s}
+.portal.open .ic,.portal.instant .ic{transform:none;opacity:1}
+.rays{position:absolute;inset:-90%;z-index:-1;opacity:0;transition:opacity .6s;pointer-events:none;
+ background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,238,170,.8) 0 5deg,transparent 5deg 15deg);
+ -webkit-mask-image:radial-gradient(circle,#000 0,rgba(0,0,0,.55) 28%,transparent 60%);mask-image:radial-gradient(circle,#000 0,rgba(0,0,0,.55) 28%,transparent 60%);
+ animation:spin 9s linear infinite}
+.portal.open .rays,.portal.instant .rays{opacity:1}
 @keyframes spin{to{transform:rotate(360deg)}}
-.portal .inside{transition:filter .7s}
-.portal.open .inside{filter:brightness(1.12) saturate(1.1)}
-.portal .em{transition:transform .8s cubic-bezier(.2,1.5,.4,1)}
-.portal.open .em{transform:scale(1.18)}
+.ring{position:fixed;z-index:56;width:192px;height:192px;border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle closest-side,rgba(255,226,140,0) 52%,rgba(255,224,140,.45) 86%,rgba(255,242,196,1) 95%,rgba(255,200,90,0) 100%)}
+.rd.enter .rdhero,.rd.enter .rdst,.rd.enter .rdact,.rd.enter #rdv>.vs:nth-child(-n+4){animation:up .8s cubic-bezier(.16,1,.3,1) both}
+.rd.enter .rdhero{animation-delay:.38s}.rd.enter .rdst{animation-delay:.48s}.rd.enter .rdact{animation-delay:.56s}
+.rd.enter #rdv>.vs:nth-child(1){animation-delay:.64s}.rd.enter #rdv>.vs:nth-child(2){animation-delay:.7s}.rd.enter #rdv>.vs:nth-child(3){animation-delay:.76s}.rd.enter #rdv>.vs:nth-child(4){animation-delay:.82s}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
 footer{text-align:center;color:#9d9378;font-size:12px;margin-top:30px;line-height:1.6}
 
 /* lector */
-.rd{position:fixed;top:0;left:0;width:100%;height:100%;height:100dvh;max-width:100vw;z-index:30;overflow-x:hidden;background:radial-gradient(800px 400px at 50% -5%,#1d5a43,transparent 70%),#0b1f17;overflow-y:auto;display:none;-webkit-overflow-scrolling:touch}
-.rd.open{display:block;animation:fin .35s}
-@keyframes fin{from{opacity:0;transform:translateY(14px)}}
-.rdin{width:100%;max-width:680px;margin:0 auto;padding:12px 22px calc(150px + env(safe-area-inset-bottom))}
+.rd{position:fixed;top:0;right:0;bottom:0;left:0;z-index:30;overflow-x:hidden;overscroll-behavior:contain;background:radial-gradient(800px 400px at 50% -5%,#1d5a43,transparent 70%),#0b1f17;overflow-y:auto;display:none;-webkit-overflow-scrolling:touch}
+.rd.open{display:block}
+.rdin{width:100%;max-width:680px;margin:0 auto;padding:12px 22px 150px}
 .rdtop{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;padding:10px 0;background:linear-gradient(#0b1f17 70%,transparent)}
 .rdtop .dt{color:#cdbf9c;font-size:13px;font-weight:700}
 .rdhero{display:flex;gap:16px;align-items:center;margin:10px 0 6px}
-.rdnum{font:400 76px/1 Gloock,serif;background:linear-gradient(180deg,var(--gold2),#c9962f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rdnum{font:400 76px/1 Gloock,serif;color:#f3d583;text-shadow:0 3px 0 rgba(0,0,0,.4),0 -1px 0 rgba(255,248,215,.5)}
 .rdh{font-family:Gloock,serif;font-size:30px;line-height:1.1}
 .rdt{color:#cdbf9c;font-style:italic;font-family:Literata,serif;margin-top:3px}
 .rdst{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
@@ -146,7 +150,7 @@ footer{text-align:center;color:#9d9378;font-size:12px;margin-top:30px;line-heigh
 .rdbot{display:flex;gap:10px;margin-top:30px}
 .rdbot .btn{flex:1}
 .src{color:#9d9378;font-size:12px;text-align:center;margin-top:22px}
-.player{position:fixed;left:0;right:0;bottom:0;z-index:40;transform:translateY(120%);transition:transform .35s;background:rgba(14,36,27,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid #ffffff22;padding:10px 18px calc(12px + env(safe-area-inset-bottom))}
+.player{position:fixed;left:0;right:0;bottom:0;z-index:40;transform:translateY(120%);transition:transform .35s;background:rgba(14,36,27,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid #ffffff22;padding:10px 18px 12px}
 .player.on{transform:none}
 .pin{max-width:680px;margin:0 auto}
 .pt{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:14px}
@@ -156,9 +160,9 @@ footer{text-align:center;color:#9d9378;font-size:12px;margin-top:30px;line-heigh
 .pr .ctl{display:flex;align-items:center;gap:10px}
 .pr button{background:#ffffff1c;border:0;color:var(--cream);border-radius:99px;min-width:44px;height:40px;font-weight:800;font-size:13px;cursor:pointer;padding:0 12px}
 .pr button.play{background:linear-gradient(180deg,var(--gold2),#d9a93c);color:#4a3000;width:54px;height:54px;font-size:20px}
-.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;z-index:70;background:#f7efd9;color:var(--ink);padding:11px 18px;border-radius:14px;font-weight:800;font-size:14px;box-shadow:0 8px 24px #0008;transition:.3s;pointer-events:none;max-width:90vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;z-index:70;background:#f7efd9;color:var(--ink);padding:11px 18px;border-radius:14px;font-weight:800;font-size:14px;box-shadow:0 8px 24px #0008;transition:.3s;pointer-events:none;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-@media(prefers-reduced-motion:reduce){.lights,.star,.today-door,.btn.pulse{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.lights,.star,.today-door,.btn.pulse,.rays{animation:none!important}}
 @media(max-width:420px){.rdnum{font-size:60px}.rdh{font-size:25px}.vs{font-size:18px}}
 </style>
 </head>
@@ -176,7 +180,7 @@ footer{text-align:center;color:#9d9378;font-size:12px;margin-top:30px;line-heigh
   </header>
 
   <div class="legend">
-    <span><i class="lr"></i>Ricardo leyó</span><span><i class="lb"></i>Barbie leyó</span>
+    <span><i class="lr"></i>Ricardo</span><span><i class="lb"></i>Barbie</span>
     <span><svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="#7a5a12" stroke-width="2.6" stroke-linecap="round"/><rect x="4.5" y="10" width="15" height="11" rx="2.5" fill="#e8bd5a" stroke="#7a5a12" stroke-width="1.6"/></svg>Leído por los dos</span>
   </div>
 
@@ -199,14 +203,14 @@ footer{text-align:center;color:#9d9378;font-size:12px;margin-top:30px;line-heigh
     <div class="rdbot"><button class="btn glass" id="rdp">← Anterior</button><button class="btn glass" id="rdn">Siguiente →</button></div>
     <div class="src">Reina-Valera 1909 · dominio público</div>
   </div>
-  <div class="player" id="pl"><div class="pin">
+</div>
+<div class="player" id="pl"><div class="pin">
     <div class="pt"><span id="pn"></span><button id="px" aria-label="Cerrar reproductor">✕</button></div>
     <input type="range" id="ps" min="0" max="1000" value="0" aria-label="Posición">
     <div class="pr"><span id="pc">0:00</span>
       <span class="ctl"><button id="pb" aria-label="Atrás 15 segundos">−15</button><button id="pp" class="play" aria-label="Reproducir">▶</button><button id="pf" aria-label="Adelante 15 segundos">+15</button></span>
       <span><button id="psp" aria-label="Velocidad">1×</button> <span id="pd">0:00</span></span></div>
   </div></div>
-</div>
 <div class="toast" id="toast"></div>
 <audio id="au" preload="none"></audio>
 
@@ -216,7 +220,32 @@ const AUD={"s":[[4.03,11.04,17.83,27.96,32.88,43.75,51.43,57.72,63.94,71.5,76.42
 const SB_URL="https://npznphicfubuwexsbivt.supabase.co", SB_KEY="sb_publishable_V864ijg1EeaAMc0lIYBlTw_3i2aPYtB";
 const H={apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"};
 const THEMES=["Anuncios a Zacarías y a María","El nacimiento de Jesús","Juan bautiza a Jesús","La tentación en el desierto","La pesca milagrosa","Las bienaventuranzas","El siervo del centurión","La parábola del sembrador","La transfiguración","El buen samaritano","Señor, enséñanos a orar","No se afanen","La higuera sin fruto","La gran cena","El hijo pródigo","El mayordomo infiel","Los diez leprosos","El fariseo y el publicano","Zaqueo","Los labradores malvados","Señales del fin","Última cena y Getsemaní","La cruz","La resurrección y Emaús"];
-const EMOJI=["👼","👶","🕊️","🏜️","🐟","⛰️","🛡️","🌾","✨","🤝","🙏","🐦","🌳","🍽️","🏡","💰","🌿","🕯️","🌴","🍇","⭐","🍷","✝️","🌅"];
+const IC={
+1:'<path d="M12 2.5c1.6 2 2.2 3.4 0 5.2-2.2-1.8-1.6-3.2 0-5.2z"/><rect x="8.5" y="9" width="7" height="11" rx="1.2"/><path d="M6 21h12"/>',
+2:'<path d="M12 2l2 7.2L21.5 12 14 14.8 12 22l-2-7.2L2.5 12 10 9.2z"/>',
+3:'<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/><path d="M9.5 15a2.8 2.8 0 0 0 2.5 2.5"/>',
+4:'<circle cx="12" cy="8.5" r="3.6"/><path d="M12 2v1.2M5.5 4.5l.9.9M18.5 4.5l-.9.9M2.8 11h1.2M20 11h1.2"/><path d="M2.5 19.5c3-3 5.5-3 9.5 0s6.5 3 9.5 0"/>',
+5:'<path d="M3 12c3-5 9-6 14-2l4-3v10l-4-3c-5 4-11 3-14-2z"/><circle cx="8.3" cy="11.3" r=".9"/>',
+6:'<path d="M2.5 20l6.5-11.5 3.8 6 2.7-3.6 6 9.1z"/>',
+7:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+8:'<path d="M12 21v-9"/><path d="M12 12c-4 0-6-2-6-6 4 0 6 2 6 6z"/><path d="M12 15c4 0 6-2 6-6-4 0-6 2-6 6z"/>',
+9:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/>',
+10:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',
+11:'<path d="M12 3c-3 4-4 8-4 12l4 6 4-6c0-4-1-8-4-12z"/><path d="M12 8v13"/>',
+12:'<g><ellipse cx="12" cy="5.8" rx="2" ry="3.4"/><ellipse cx="12" cy="5.8" rx="2" ry="3.4" transform="rotate(72 12 10)"/><ellipse cx="12" cy="5.8" rx="2" ry="3.4" transform="rotate(144 12 10)"/><ellipse cx="12" cy="5.8" rx="2" ry="3.4" transform="rotate(216 12 10)"/><ellipse cx="12" cy="5.8" rx="2" ry="3.4" transform="rotate(288 12 10)"/></g><path d="M12 13v8"/>',
+13:'<path d="M12 21v-6"/><path d="M12 15c-4 0-6-3-5-6 0-3 3-5 5-5s5 2 5 5c1 3-1 6-5 6z"/>',
+14:'<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3.8"/>',
+15:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+16:'<circle cx="12" cy="12" r="8"/><path d="M12 7v10M9.6 9.6c0-1 1-1.7 2.4-1.7s2.4.7 2.4 1.7-1 1.5-2.4 1.8-2.4.8-2.4 1.8 1 1.7 2.4 1.7 2.4-.7 2.4-1.7"/>',
+17:'<path d="M5 19C5 10 10 5 20 4c0 10-5 15-14 15z"/><path d="M5 19 14 10"/>',
+18:'<path d="M3 9l9-5 9 5z"/><path d="M5.5 9v9M9.8 9v9M14.2 9v9M18.5 9v9M3 20h18"/>',
+19:'<path d="M12 21v-9M12 14l-4-4M12 12l4-4"/><circle cx="7" cy="8.5" r="2.2"/><circle cx="17" cy="6.5" r="2.2"/><circle cx="12" cy="5" r="2.4"/>',
+20:'<circle cx="9" cy="10" r="1.9"/><circle cx="13" cy="10" r="1.9"/><circle cx="17" cy="10" r="1.9"/><circle cx="11" cy="13.8" r="1.9"/><circle cx="15" cy="13.8" r="1.9"/><circle cx="13" cy="17.6" r="1.9"/><path d="M13 8V4l3-1.5"/>',
+21:'<path d="M16 3a9 9 0 1 0 5 12 7 7 0 0 1-5-12z"/>',
+22:'<path d="M7 4h10c0 5-2 8-5 8s-5-3-5-8z"/><path d="M12 12v7M8 20h8"/>',
+23:'<path d="M12 3v18M6.5 9h11"/>',
+24:'<path d="M3 18h18"/><path d="M7 18a5 5 0 0 1 10 0"/><path d="M12 5v3M4.5 9l2 2M19.5 9l-2 2"/>'};
+const icon=c=>'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[c]+'</svg>';
 // [capítulo, columna, fila, ancho, alto]
 const LAYOUT=[[7,1,1],[19,2,1],[3,3,1],[14,4,1],[2,1,2,2,2],[21,3,2],[9,4,2],[17,3,3],[5,4,3],[11,1,4],[1,2,4],[22,3,4],[8,4,4],[16,1,5],[4,2,5],[20,1,6],[10,2,6],[24,3,5,2,2],[13,1,7],[6,2,7],[18,3,7],[12,4,7],[15,1,8,2,1],[23,3,8,2,1]];
 const LOCK='<svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="#7a5a12" stroke-width="2.6" stroke-linecap="round"/><rect x="4.5" y="10" width="15" height="11" rx="2.5" fill="#e8bd5a" stroke="#7a5a12" stroke-width="1.6"/><circle cx="12" cy="15.5" r="1.8" fill="#7a5a12"/></svg>';
@@ -280,7 +309,7 @@ function buildCal(){
     el.className="door "+(cs*rs>1?"big":"s")+" c"+(c%6);
     el.style.gridColumn=col+" / span "+cs;el.style.gridRow=row+" / span "+rs;
     el.dataset.ch=c;el.tabIndex=0;el.setAttribute("role","button");el.setAttribute("aria-label","Lucas "+c+": "+THEMES[c-1]);
-    el.innerHTML='<div class="stage"><div class="inside"><div class="em">'+EMOJI[c-1]+'</div><div class="lbl"></div></div><div class="leaf"><span class="n">'+c+'</span></div></div><div class="dots"><b class="dr"></b><b class="db"></b></div><div class="seal">'+LOCK+'</div><div class="hoy">HOY</div>';
+    el.innerHTML='<div class="stage"><div class="inside">'+icon(c)+'<div class="lbl"></div></div><div class="leaf"><span class="n">'+c+'</span></div></div><div class="dots"><b class="dr"></b><b class="db"></b></div><div class="seal">'+LOCK+'</div><div class="hoy">HOY</div>';
     el.querySelector(".lbl").textContent="Lucas "+c+" · "+THEMES[c-1];
     el.onclick=()=>pressDoor(c,el);
     el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pressDoor(c,el)}};
@@ -290,29 +319,32 @@ function buildCal(){
 function pressDoor(c,el){
   todayCh=calcToday();
   if(!avail(c)){el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");return toast("Esta puerta se abre el "+c+" de diciembre ❄")}
-  if(busy)return;
+  if(busy)return;busy=true;
   const was=el.classList.contains("open");
   opened.add(c);try{localStorage.setItem("lucas-opened",JSON.stringify([...opened]))}catch(e){}
-  busy=true;
-  const R=el.getBoundingClientRect();
+  const rd=$("rd");
+  if(!rd.animate){updateDoors();showReader(c);busy=false;return}
+  const R=el.getBoundingClientRect(),cx=R.left+R.width/2,cy=R.top+R.height/2;
+  const maxR=Math.hypot(Math.max(cx,innerWidth-cx),Math.max(cy,innerHeight-cy))+6;
   const P=document.createElement("div");
   P.className="door portal c"+(c%6)+(was?" instant open":"");
   P.style.cssText="left:"+R.left+"px;top:"+R.top+"px;width:"+R.width+"px;height:"+R.height+"px";
-  P.innerHTML='<div class="rays"></div><div class="stage"><div class="inside"><div class="em">'+EMOJI[c-1]+'</div><div class="lbl"></div></div><div class="leaf"><span class="n">'+c+'</span></div></div>';
+  P.innerHTML='<div class="rays"></div><div class="stage"><div class="inside">'+icon(c)+'<div class="lbl"></div></div><div class="leaf"><span class="n">'+c+'</span></div></div>';
   if(R.width*R.height>R.width*R.width*1.5)P.querySelector(".lbl").textContent="Lucas "+c+" · "+THEMES[c-1];
-  document.body.appendChild(P);
-  void P.offsetWidth;
-  if(!was){P.classList.add("open");setTimeout(()=>navigator.vibrate&&navigator.vibrate(25),150)}
-  const full=[{left:R.left+"px",top:R.top+"px",width:R.width+"px",height:R.height+"px",borderRadius:"14px"},{left:"0px",top:"0px",width:innerWidth+"px",height:innerHeight+"px",borderRadius:"0px"}];
+  document.body.appendChild(P);void P.offsetWidth;
+  if(!was){P.classList.add("open");setTimeout(()=>{try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}},120)}
+  const ring=document.createElement("div");ring.className="ring";ring.style.left=(cx-96)+"px";ring.style.top=(cy-96)+"px";
+  const cleanup=()=>{P.remove();ring.remove();rd.classList.remove("enter");rd.getAnimations().forEach(a=>a.cancel());rd.style.clipPath="";updateDoors();busy=false};
+  setTimeout(cleanup,4000);
   setTimeout(()=>{
-    P.querySelector(".lbl").textContent="";
-    const an=P.animate(full,{duration:720,easing:"cubic-bezier(.7,0,.2,1)",fill:"forwards"});
-    setTimeout(()=>{updateDoors();openCh(c)},an.effect.getTiming().duration-40);
-    an.onfinish=()=>{
-      const fo=P.animate([{opacity:1},{opacity:0}],{duration:520,easing:"ease-out",fill:"forwards"});
-      fo.onfinish=()=>{P.remove();busy=false};
-    };
-  },was?60:820);
+    const A="circle(0px at "+cx+"px "+cy+"px)",B="circle("+maxR+"px at "+cx+"px "+cy+"px)",dur=980,ease="cubic-bezier(.62,0,.12,1)";
+    rd.style.clipPath=A;showReader(c);rd.classList.add("enter");
+    document.body.appendChild(ring);
+    const an=rd.animate([{clipPath:A},{clipPath:B}],{duration:dur,easing:ease,fill:"forwards"});
+    ring.animate([{transform:"scale(0)",opacity:1,offset:0},{transform:"scale("+(maxR/92)+")",opacity:.9,offset:.7},{transform:"scale("+(maxR/92)+")",opacity:0,offset:1}],{duration:dur,easing:ease,fill:"forwards"});
+    P.animate([{opacity:1},{opacity:0}],{duration:dur*.5,easing:"ease-in",fill:"forwards"});
+    an.onfinish=cleanup;
+  },was?90:620);
 }
 let busy=false;
 function updateDoors(){
@@ -339,14 +371,14 @@ function render(){
   $("cd").textContent=cd;
   // estadísticas
   let rc=0,bc=0,jc=0;for(let c=1;c<=24;c++){if(isDone("ricardo",c))rc++;if(isDone("barbie",c))bc++;if(sealed(c))jc++}
-  $("stats").innerHTML='<div class="srow j"><b>Juntos</b><span class="bar"><i style="width:'+jc/24*100+'%"></i></span><em>'+jc+'/24</em></div><div class="srow r"><b>Ricardo</b><span class="bar"><i style="width:'+rc/24*100+'%"></i></span><em>'+rc+'/24</em></div><div class="srow b"><b>Barbie</b><span class="bar"><i style="width:'+bc/24*100+'%"></i></span><em>'+bc+'/24</em></div>';
+  $("stats").innerHTML='<div class="srow r"><b>Ricardo</b><span class="bar"><i style="width:'+rc/24*100+'%"></i></span><em>'+rc+'/24</em></div><div class="srow b"><b>Barbie</b><span class="bar"><i style="width:'+bc/24*100+'%"></i></span><em>'+bc+'/24</em></div>';
   // hoy
   const t=$("today");
   if(todayCh>=1&&todayCh<=24){
     const c=todayCh,r=isDone("ricardo",c),b=isDone("barbie",c);
     let msg=THEMES[c-1];
     if(r&&b)msg="🔒 Hoy lo leyeron los dos. ¡Hasta mañana!";
-    t.innerHTML='<div class="big">'+c+'</div><div class="grow"><h2>Hoy toca Lucas '+c+'</h2><p>'+msg+'</p><div class="mini"><span class="chip r '+(r?"done":"")+'">'+(r?"✓ ":"")+'Ricardo'+(r?"":" aún no")+'</span><span class="chip b '+(b?"done":"")+'">'+(b?"✓ ":"")+'Barbie'+(b?"":" aún no")+'</span></div></div><button class="btn" id="tb">'+(r&&b?"Volver a leerlo":"Abrir la puerta de hoy")+'</button>';
+    t.innerHTML='<div class="big">'+c+'</div><div class="grow"><h2>Hoy toca Lucas '+c+'</h2><p>'+msg+'</p><div class="mini"><span class="chip r '+(r?"done":"")+'">'+(r?"✓ ":"")+'Ricardo</span><span class="chip b '+(b?"done":"")+'">'+(b?"✓ ":"")+'Barbie</span></div></div><button class="btn" id="tb">'+(r&&b?"Volver a leerlo":"Abrir la puerta de hoy")+'</button>';
     $("tb").onclick=()=>{const el=document.querySelector('.door[data-ch="'+c+'"]');el.scrollIntoView({block:"center",behavior:"smooth"});setTimeout(()=>pressDoor(c,el),700)};
   }else t.innerHTML='<div class="grow"><h2>'+(todayCh===0?"Todo empieza el 1 de diciembre":"¡Terminaron Lucas juntos!")+'</h2><p>'+(todayCh===0?"Las puertas se abren una por día.":"Pueden volver a cualquier capítulo cuando quieran.")+'</p></div>';
   updateDoors();
@@ -355,12 +387,12 @@ function render(){
 
 /* ---------- lector ---------- */
 let verseEls=[],curV=-1;
-function openCh(c){
-  todayCh=calcToday();if(!avail(c))return;
+function showReader(c){
+  todayCh=calcToday();
   if(audCh&&audCh!==c)stopAudio();
-  cur=c;$("rd").classList.add("open");$("rd").scrollTop=0;document.body.style.overflow="hidden";
-  buildVerses();paintStatus();
+  cur=c;const rd=$("rd");rd.classList.add("open");rd.scrollTop=0;buildVerses();paintStatus();
 }
+function openCh(c){if(avail(c))showReader(c)}
 function buildVerses(){
   const c=cur;
   $("rdd").textContent=c+" de diciembre";$("rdnum").textContent=c;$("rdh").textContent="Lucas "+c;$("rdt").textContent=THEMES[c-1];
@@ -376,13 +408,22 @@ function buildVerses(){
 }
 function paintStatus(){
   const c=cur,r=isDone("ricardo",c),b=isDone("barbie",c);
-  const st=(w,x)=>'<span class="chip '+w[0]+' '+(x?"done":"")+'">'+(x?"✓ ":"")+NAMES[w]+(x?" leyó"+(when(w,c)?" · "+when(w,c):""):" aún no")+'</span>';
+  const st=(w,x)=>'<span class="chip '+w[0]+' '+(x?"done":"")+'">'+(x?"✓ ":"")+NAMES[w]+(x&&when(w,c)?" · "+when(w,c):"")+'</span>';
   $("rdst").innerHTML=st("ricardo",r)+st("barbie",b)+(r&&b?'<span class="chip j done">🔒 Leído por los dos</span>':"");
   const mine=me&&isDone(me,c);
   const m=$("rdm");m.textContent=mine?(sealed(c)?"🔒 Leído juntos":"✓ Leído (deshacer)"):"Ya lo leí";
   m.className="btn"+(mine?" glass":"");
 }
-function closeRd(){stopAudio();$("rd").classList.remove("open");document.body.style.overflow=""}
+function closeRd(){
+  stopAudio();const rd=$("rd");if(!rd.classList.contains("open")||rd.dataset.closing)return;
+  const el=document.querySelector('.door[data-ch="'+cur+'"]');
+  if(!el||!rd.animate){rd.classList.remove("open");return}
+  const R=el.getBoundingClientRect(),cx=R.left+R.width/2,cy=R.top+R.height/2;
+  const maxR=Math.hypot(Math.max(cx,innerWidth-cx),Math.max(cy,innerHeight-cy))+6;
+  rd.dataset.closing="1";
+  const an=rd.animate([{clipPath:"circle("+maxR+"px at "+cx+"px "+cy+"px)"},{clipPath:"circle(0px at "+cx+"px "+cy+"px)"}],{duration:560,easing:"cubic-bezier(.6,0,.25,1)",fill:"forwards"});
+  const fin=()=>{if(!rd.dataset.closing)return;rd.classList.remove("open");an.cancel();delete rd.dataset.closing};an.onfinish=fin;setTimeout(fin,900);
+}
 function go(d){stopAudio();cur+=d;$("rd").scrollTop=0;buildVerses();paintStatus()}
 
 /* ---------- audio ---------- */
