@@ -264,7 +264,7 @@ footer{text-align:center;color:#9d9378;font-size:12px;margin-top:34px;line-heigh
     <div class="rdtop"><button class="btn glass" id="rdx">← Calendario</button><span class="dt" id="rdd"></span></div>
     <div class="rdhero"><div class="rdnum" id="rdnum"></div><div><div class="rdh" id="rdh"></div><div class="rdt" id="rdt"></div></div></div>
     <div class="rdst" id="rdst"></div>
-    <div class="rdact"><a class="btn ntv" id="rdntv" target="_blank" rel="noopener">Leer en NTV</a><button class="btn gold" id="rdl"></button><button class="btn" id="rdm"></button></div>
+    <div class="rdact"><a class="btn ntv" id="rdntv" target="_blank" rel="noopener">Leer en la app de la Biblia (NTV)</a><button class="btn gold" id="rdl"></button><button class="btn" id="rdm"></button></div>
     <div id="rdv"></div>
     <div class="rdend"><div class="orn">✦</div><p>Fin del capítulo</p><button class="btn" id="rdm2"></button></div>
     <div class="rdbot"><button class="btn glass" id="rdp">← Anterior</button><button class="btn glass" id="rdn">Siguiente →</button></div>
@@ -511,7 +511,7 @@ function showReader(c){
 function openCh(c){if(avail(c))showReader(c)}
 function buildVerses(){
   const c=cur;
-  $("rdntv").href="https://www.biblegateway.com/passage/?search=Lucas+"+c+"&version=NTV";
+  $("rdntv").href="https://www.bible.com/bible/127/LUK."+c+".NTV";
   $("rdd").textContent=c+" de diciembre";$("rdnum").textContent=c;$("rdh").textContent="Lucas "+c;$("rdt").textContent=THEMES[c-1];
   const v=$("rdv");v.innerHTML="";verseEls=[];curV=-1;
   LUKE[c-1].forEach((t,i)=>{
