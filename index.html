@@ -207,6 +207,7 @@ footer{text-align:center;color:#9d9378;font-size:12px;margin-top:34px;line-heigh
 .vs.seek{cursor:pointer}
 .rdprog{position:fixed;top:0;left:0;right:0;height:3px;z-index:7;background:rgba(255,255,255,.08)}
 .rdprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#d9a93c,var(--gold2));border-radius:0 3px 3px 0}
+.btn.ntv{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:linear-gradient(180deg,#f6d77f,#d9a73c);color:#3a2405;font-weight:800}
 .rdend{margin:36px 0 0;text-align:center;padding:24px 18px 22px;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(232,189,90,.28)}
 .rdend .orn{color:var(--gold);font-size:22px}
 .rdend p{font-family:Literata,serif;font-style:italic;color:#cdbf9c;margin:6px 0 16px}
@@ -263,11 +264,11 @@ footer{text-align:center;color:#9d9378;font-size:12px;margin-top:34px;line-heigh
     <div class="rdtop"><button class="btn glass" id="rdx">← Calendario</button><span class="dt" id="rdd"></span></div>
     <div class="rdhero"><div class="rdnum" id="rdnum"></div><div><div class="rdh" id="rdh"></div><div class="rdt" id="rdt"></div></div></div>
     <div class="rdst" id="rdst"></div>
-    <div class="rdact"><button class="btn gold" id="rdl"></button><button class="btn" id="rdm"></button></div>
+    <div class="rdact"><a class="btn ntv" id="rdntv" target="_blank" rel="noopener">Leer en NTV</a><button class="btn gold" id="rdl"></button><button class="btn" id="rdm"></button></div>
     <div id="rdv"></div>
     <div class="rdend"><div class="orn">✦</div><p>Fin del capítulo</p><button class="btn" id="rdm2"></button></div>
     <div class="rdbot"><button class="btn glass" id="rdp">← Anterior</button><button class="btn glass" id="rdn">Siguiente →</button></div>
-    <div class="src">Reina-Valera 1909 · dominio público</div>
+    <div class="src">Texto en pantalla: Reina-Valera 1909 (dominio público) · Para la NTV usa el botón «Leer en NTV»</div>
   </div>
 </div>
 <div class="player" id="pl"><div class="pin">
@@ -510,6 +511,7 @@ function showReader(c){
 function openCh(c){if(avail(c))showReader(c)}
 function buildVerses(){
   const c=cur;
+  $("rdntv").href="https://www.biblegateway.com/passage/?search=Lucas+"+c+"&version=NTV";
   $("rdd").textContent=c+" de diciembre";$("rdnum").textContent=c;$("rdh").textContent="Lucas "+c;$("rdt").textContent=THEMES[c-1];
   const v=$("rdv");v.innerHTML="";verseEls=[];curV=-1;
   LUKE[c-1].forEach((t,i)=>{
